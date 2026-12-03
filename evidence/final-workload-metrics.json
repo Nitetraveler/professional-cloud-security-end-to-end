@@ -1,0 +1,20 @@
+[
+  {
+    "name": "frontend",
+    "phase": "Running",
+    "ready": true,
+    "restarts": 0
+  },
+  {
+    "name": "intruder",
+    "phase": "Running",
+    "ready": true,
+    "restarts": 0
+  },
+  {
+    "name": "shop-api-59c6c699b4-97vrs",
+    "phase": "Running",
+    "ready": true,
+    "restarts": 0
+  }
+]

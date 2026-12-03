@@ -1,0 +1,147 @@
+{
+  "project": "Professional Cloud Security I",
+  "author": "Tariq Hussain",
+  "date": "2026-12-03",
+  "main_tasks_completed": 8,
+  "main_tasks_total": 8,
+  "challenges_completed": 2,
+  "challenges_total": 2,
+  "original_validator": {
+    "passed": 27,
+    "failed": 1
+  },
+  "compatible_validator": {
+    "passed": 28,
+    "failed": 0
+  },
+  "scans": {
+    "terraform": {
+      "before": 8,
+      "after": 0,
+      "critical_before": 1,
+      "high_before": 7,
+      "critical_after": 0,
+      "high_after": 0
+    },
+    "kubernetes": {
+      "before": 5,
+      "after": 0,
+      "critical_before": 0,
+      "high_before": 5,
+      "critical_after": 0,
+      "high_after": 0
+    },
+    "dockerfile": {
+      "before": 2,
+      "after": 0,
+      "critical_before": 1,
+      "high_before": 1,
+      "critical_after": 0,
+      "high_after": 0
+    },
+    "image": {
+      "before": 208,
+      "after": 0,
+      "critical_before": 15,
+      "high_before": 193,
+      "critical_after": 0,
+      "high_after": 0
+    }
+  },
+  "security_gate_scenarios": {
+    "secure": {
+      "passed": 8,
+      "failed": 0
+    },
+    "insecure": {
+      "passed": 4,
+      "failed": 4
+    },
+    "insecure_image": {
+      "passed": 6,
+      "failed": 2
+    },
+    "storage_regression": {
+      "passed": 7,
+      "failed": 1
+    },
+    "restored": {
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "images": [
+    {
+      "tags": [
+        "shop-api:insecure"
+      ],
+      "size_bytes": 214184454,
+      "user": null,
+      "architecture": "amd64"
+    },
+    {
+      "tags": [
+        "shop-api:1.0"
+      ],
+      "size_bytes": 125904980,
+      "user": "10001:10001",
+      "architecture": "amd64"
+    }
+  ],
+  "workloads": [
+    {
+      "name": "frontend",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "intruder",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "shop-api-59c6c699b4-97vrs",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0
+    }
+  ],
+  "network_policy_count": 5,
+  "transit": {
+    "latest_version": 3,
+    "min_decryption_version": 2,
+    "deletion_allowed": false,
+    "exportable": false,
+    "type": "aes256-gcm96"
+  },
+  "incident": {
+    "denials": 5,
+    "first_denial": "2026-12-03T14:57:28.341064853Z",
+    "verified_recovery": "2026-12-03T15:01:01Z",
+    "elapsed_seconds": 212.66,
+    "credential_version": 2
+  },
+  "storage": {
+    "encryption": "SSE-S3",
+    "anonymous_http_status": 403,
+    "app_logs_permission": "private"
+  },
+  "egress": {
+    "external_http_before": 200,
+    "external_http_after": "blocked",
+    "internal_api": "allowed",
+    "dns": "allowed",
+    "intruder_api": "blocked"
+  },
+  "limitations": [
+    "Original validator MinIO terminology mismatch",
+    "Terraform evaluated through static analysis",
+    "OpenBao development-mode laboratory deployment",
+    "Synthetic data and credentials",
+    "Database secret delivery tested without a real database",
+    "Envelope revocation is not irreversible key destruction",
+    "Environment variable secret detection is heuristic"
+  ]
+}

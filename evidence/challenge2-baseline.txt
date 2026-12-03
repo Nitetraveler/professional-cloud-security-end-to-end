@@ -1,0 +1,42 @@
+========== BASELINE DNS RESOLUTION ==========
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+Non-authoritative answer:
+Name:	example.com
+Address: 104.20.23.154
+Name:	example.com
+Address: 172.66.147.243
+
+Non-authoritative answer:
+Name:	example.com
+Address: 2606:4700:10::ac42:93f3
+Name:	example.com
+Address: 2606:4700:10::6814:179a
+
+
+========== BASELINE EXTERNAL CONNECTIVITY ==========
+Connecting to example.com (104.20.23.154:80)
+  HTTP/1.1 200 OK
+  Date: Thu, 03 Dec 2026 15:10:12 GMT
+  Content-Type: text/html; charset=utf-8
+  Transfer-Encoding: chunked
+  Connection: close
+  Server: cloudflare
+  Last-Modified: Tue, 01 Dec 2026 18:03:11 GMT
+  Allow: GET, HEAD
+  Accept-Ranges: bytes
+  Age: 6
+  cf-cache-status: HIT
+  CF-RAY: a6437f2ecd6dcc13-IAD
+  alt-svc: h3=":443"; ma=86400
+  
+saving to '/dev/null'
+null                 100% |********************************|   577  0:00:00 ETA
+'/dev/null' saved
+Baseline external exit code: 0
+PASS: External connectivity established
+
+========== BASELINE INTERNAL CONNECTIVITY ==========
+true
+PASS: Internal application connectivity

@@ -1,0 +1,48 @@
+========== VERIFY APPLICATION HEALTH ==========
+true
+PASS: Kubernetes application healthy
+
+========== VERIFY SECRET DELIVERY ==========
+{"db_secret_loaded":true,"service":"shop-api","uid":10001,"version":"1.0"}
+PASS: Mounted secret loaded successfully
+PASS: Non-root application execution
+
+========== VERIFY KUBERNETES MANIFEST GATE ==========
+
+Report Summary
+
+┌─────────────────┬────────────┬───────────────────┐
+│     Target      │    Type    │ Misconfigurations │
+├─────────────────┼────────────┼───────────────────┤
+│ deployment.yaml │ kubernetes │         0         │
+├─────────────────┼────────────┼───────────────────┤
+│ namespace.yaml  │ kubernetes │         0         │
+├─────────────────┼────────────┼───────────────────┤
+│ service.yaml    │ kubernetes │         0         │
+└─────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+PASS: Kubernetes manifest security gate
+
+========== VERIFY CLUSTER STATUS ==========
+NAME                  STATUS   ROLES                  AGE   VERSION
+k3d-seclab-server-0   Ready    control-plane,master   75s   v1.30.4+k3s1
+NAME                        READY   STATUS    RESTARTS   AGE
+shop-api-55bc6f9bd9-68lpj   1/1     Running   0          10s
+
+========== RESOURCE STATUS ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.7Gi       198Mi        14Mi       2.1Gi       2.0Gi
+Swap:          4.0Gi       436Mi       3.6Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   17G   12G  60% /
+
+==============================================
+ TASK 5 COMPLETED - ALL CHECKS PASSED
+ RESTRICTED POD SECURITY VERIFIED
+ LEAST-PRIVILEGE RBAC VERIFIED
+ HARDENED APPLICATION DEPLOYED
+ SECRET DELIVERY VERIFIED
+==============================================

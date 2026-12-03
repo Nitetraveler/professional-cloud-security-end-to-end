@@ -1,0 +1,7 @@
+{
+  "latest_version": 3,
+  "min_decryption_version": 2,
+  "deletion_allowed": false,
+  "exportable": false,
+  "type": "aes256-gcm96"
+}

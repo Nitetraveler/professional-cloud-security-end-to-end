@@ -1,0 +1,56 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 780B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-alpine3.23
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 101B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 63B 0.0s done
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/python:3.12-alpine3.23@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62
+#5 resolve docker.io/library/python:3.12-alpine3.23@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62 0.0s done
+#5 DONE 0.0s
+
+#6 [3/7] WORKDIR /app
+#6 CACHED
+
+#7 [4/7] COPY requirements.txt .
+#7 CACHED
+
+#8 [2/7] RUN apk upgrade --no-cache     && addgroup -g 10001 app     && adduser -D -u 10001 -G app app
+#8 CACHED
+
+#9 [5/7] RUN pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1"     && pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [6/7] RUN python -m pip uninstall -y setuptools wheel     && rm -rf /usr/local/lib/python3.12/ensurepip
+#10 2.024 Found existing installation: setuptools 84.2.1
+#10 2.067 Uninstalling setuptools-84.2.1:
+#10 2.562   Successfully uninstalled setuptools-84.2.1
+#10 2.583 WARNING: Skipping wheel as it is not installed.
+#10 2.583 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 DONE 2.7s
+
+#11 [7/7] COPY app.py .
+#11 DONE 0.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.2s done
+#12 exporting manifest sha256:a03abd17369efbacc2b98978d576e656766a29901322c8902850950afd1da4eb
+#12 exporting manifest sha256:a03abd17369efbacc2b98978d576e656766a29901322c8902850950afd1da4eb 0.0s done
+#12 exporting config sha256:1cc8ad20d3896a94f41323fe341f5f01fe3cb90765840eed20587a13595d54af 0.0s done
+#12 exporting attestation manifest sha256:25fa6acbbe9e0c4fce30dc5121ecbc8a555fdf4c126d7c8d1368df97105f29c6 0.0s done
+#12 exporting manifest list sha256:671d9c0be87e9eb664f96a2ab66acf5fdde27284183ecc3a57473ac192489ea4 0.0s done
+#12 naming to docker.io/library/shop-api:1.0
+#12 naming to docker.io/library/shop-api:1.0 done
+#12 unpacking to docker.io/library/shop-api:1.0 0.1s done
+#12 DONE 0.4s

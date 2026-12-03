@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-api
+  namespace: shop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shop-api
+  template:
+    metadata:
+      labels:
+        app: shop-api
+    spec:
+      hostNetwork: true
+      containers:
+        - name: api
+          image: shop-api:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_PASSWORD
+              value: SuperSecret123
+          securityContext:
+            privileged: true
+            capabilities:
+              add:
+                - SYS_ADMIN

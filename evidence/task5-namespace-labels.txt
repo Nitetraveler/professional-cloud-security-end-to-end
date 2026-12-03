@@ -1,0 +1,2 @@
+NAME   STATUS   AGE   LABELS
+shop   Active   0s    kubernetes.io/metadata.name=shop,pod-security.kubernetes.io/audit=restricted,pod-security.kubernetes.io/enforce-version=latest,pod-security.kubernetes.io/enforce=restricted,pod-security.kubernetes.io/warn=restricted

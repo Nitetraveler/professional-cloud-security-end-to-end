@@ -1,0 +1,121 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 255B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.7-slim
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 101B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 703B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b
+#5 resolve docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b
+#5 resolve docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b 0.0s done
+#5 sha256:f9afc3cc0135aad884dad502f28a5b3d8cd32565116131da818ebf2ea6d46095 244B / 244B 0.0s done
+#5 sha256:39312d8b4ab77de264678427265a2668073675bb8666caf723da18c9e4b7e3fc 3.13MB / 3.13MB 0.2s
+#5 sha256:39312d8b4ab77de264678427265a2668073675bb8666caf723da18c9e4b7e3fc 3.13MB / 3.13MB 0.2s done
+#5 sha256:8973eb85275f19b8d72c6047560629116ad902397e5c1885b2508788197de28b 11.38MB / 11.38MB 0.3s
+#5 sha256:bf3336e84c8e00632cdea35b18fec9a5691711bdc8ac885e3ef54a3d5ff500ba 3.50MB / 3.50MB 0.2s done
+#5 sha256:a803e7c4b030119420574a882a52b6431e160fceb7620f61b525d49bc2d58886 4.19MB / 29.12MB 0.2s
+#5 sha256:8973eb85275f19b8d72c6047560629116ad902397e5c1885b2508788197de28b 11.38MB / 11.38MB 0.3s done
+#5 sha256:a803e7c4b030119420574a882a52b6431e160fceb7620f61b525d49bc2d58886 14.68MB / 29.12MB 0.3s
+#5 sha256:a803e7c4b030119420574a882a52b6431e160fceb7620f61b525d49bc2d58886 29.12MB / 29.12MB 0.5s
+#5 sha256:a803e7c4b030119420574a882a52b6431e160fceb7620f61b525d49bc2d58886 29.12MB / 29.12MB 0.5s done
+#5 extracting sha256:a803e7c4b030119420574a882a52b6431e160fceb7620f61b525d49bc2d58886
+#5 extracting sha256:a803e7c4b030119420574a882a52b6431e160fceb7620f61b525d49bc2d58886 1.2s done
+#5 DONE 1.9s
+
+#5 [1/5] FROM docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b
+#5 extracting sha256:bf3336e84c8e00632cdea35b18fec9a5691711bdc8ac885e3ef54a3d5ff500ba
+#5 extracting sha256:bf3336e84c8e00632cdea35b18fec9a5691711bdc8ac885e3ef54a3d5ff500ba 0.2s done
+#5 DONE 2.0s
+
+#5 [1/5] FROM docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b
+#5 extracting sha256:8973eb85275f19b8d72c6047560629116ad902397e5c1885b2508788197de28b
+#5 extracting sha256:8973eb85275f19b8d72c6047560629116ad902397e5c1885b2508788197de28b 0.5s done
+#5 DONE 2.5s
+
+#5 [1/5] FROM docker.io/library/python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b
+#5 extracting sha256:f9afc3cc0135aad884dad502f28a5b3d8cd32565116131da818ebf2ea6d46095 0.0s done
+#5 extracting sha256:39312d8b4ab77de264678427265a2668073675bb8666caf723da18c9e4b7e3fc
+#5 extracting sha256:39312d8b4ab77de264678427265a2668073675bb8666caf723da18c9e4b7e3fc 0.3s done
+#5 DONE 2.8s
+
+#6 [2/5] WORKDIR /app
+#6 DONE 0.2s
+
+#7 [3/5] COPY requirements.txt .
+#7 DONE 0.0s
+
+#8 [4/5] RUN pip install -r requirements.txt
+#8 2.470 Collecting flask==0.12.2
+#8 2.518   Downloading Flask-0.12.2-py2.py3-none-any.whl (83 kB)
+#8 2.544      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 83.0/83.0 kB 3.5 MB/s eta 0:00:00
+#8 2.641 Collecting requests==2.19.1
+#8 2.650   Downloading requests-2.19.1-py2.py3-none-any.whl (91 kB)
+#8 2.662      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.0/92.0 kB 12.4 MB/s eta 0:00:00
+#8 2.776 Collecting urllib3==1.23
+#8 2.789   Downloading urllib3-1.23-py2.py3-none-any.whl (133 kB)
+#8 2.799      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.3/133.3 kB 22.6 MB/s eta 0:00:00
+#8 2.914 Collecting Werkzeug>=0.7
+#8 2.921   Downloading Werkzeug-2.2.3-py3-none-any.whl (233 kB)
+#8 2.932      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 233.6/233.6 kB 36.1 MB/s eta 0:00:00
+#8 2.978 Collecting Jinja2>=2.4
+#8 2.984   Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#8 2.993      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 25.0 MB/s eta 0:00:00
+#8 3.025 Collecting itsdangerous>=0.21
+#8 3.031   Downloading itsdangerous-2.1.2-py3-none-any.whl (15 kB)
+#8 3.099 Collecting click>=2.0
+#8 3.105   Downloading click-8.1.8-py3-none-any.whl (98 kB)
+#8 3.114      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 98.2/98.2 kB 16.9 MB/s eta 0:00:00
+#8 3.207 Collecting certifi>=2017.4.17
+#8 3.213   Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#8 3.224      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 21.2 MB/s eta 0:00:00
+#8 3.378 Collecting chardet<3.1.0,>=3.0.2
+#8 3.386   Downloading chardet-3.0.4-py2.py3-none-any.whl (133 kB)
+#8 3.396      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.4/133.4 kB 23.3 MB/s eta 0:00:00
+#8 3.440 Collecting idna<2.8,>=2.5
+#8 3.451   Downloading idna-2.7-py2.py3-none-any.whl (58 kB)
+#8 3.459      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 58.2/58.2 kB 10.3 MB/s eta 0:00:00
+#8 3.611 Collecting importlib-metadata
+#8 3.617   Downloading importlib_metadata-6.7.0-py3-none-any.whl (22 kB)
+#8 3.952 Collecting MarkupSafe>=2.0
+#8 3.959   Downloading MarkupSafe-2.1.5-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (25 kB)
+#8 4.199 Collecting zipp>=0.5
+#8 4.208   Downloading zipp-3.15.0-py3-none-any.whl (6.8 kB)
+#8 4.293 Collecting typing-extensions>=3.6.4
+#8 4.300   Downloading typing_extensions-4.7.1-py3-none-any.whl (33 kB)
+#8 4.634 Installing collected packages: idna, chardet, zipp, urllib3, typing-extensions, MarkupSafe, itsdangerous, certifi, Werkzeug, requests, Jinja2, importlib-metadata, click, flask
+#8 5.849 Successfully installed Jinja2-3.1.6 MarkupSafe-2.1.5 Werkzeug-2.2.3 certifi-2026.11.20 chardet-3.0.4 click-8.1.8 flask-0.12.2 idna-2.7 importlib-metadata-6.7.0 itsdangerous-2.1.2 requests-2.19.1 typing-extensions-4.7.1 urllib3-1.23 zipp-3.15.0
+#8 5.850 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 6.015 
+#8 6.015 [notice] A new release of pip is available: 23.0.1 -> 24.0
+#8 6.015 [notice] To update, run: pip install --upgrade pip
+#8 DONE 6.3s
+
+#9 [5/5] COPY app.py .
+#9 DONE 0.1s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 1.2s done
+#10 exporting manifest sha256:e2f28bdeee7fd6ccb76c24620219913c51b90f382f492ba2ab7fe6fa5c7c9707
+#10 exporting manifest sha256:e2f28bdeee7fd6ccb76c24620219913c51b90f382f492ba2ab7fe6fa5c7c9707 0.0s done
+#10 exporting config sha256:b79aac55d38aef1336606b88dabd3b1d9dd421d5c1c2484fb6571666754f97cc 0.0s done
+#10 exporting attestation manifest sha256:ba60e37948d09a5708e04a7140ed787086493141213e5252cc646ae16fdf51a5 0.0s done
+#10 exporting manifest list sha256:418c98b5686f6b50a7af5e41fe92c49eae940bad673fa90e72ed3436b43070cc 0.0s done
+#10 naming to docker.io/library/shop-api:insecure
+#10 naming to docker.io/library/shop-api:insecure done
+#10 unpacking to docker.io/library/shop-api:insecure
+#10 unpacking to docker.io/library/shop-api:insecure 5.2s done
+#10 DONE 6.6s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "DB_PASSWORD") (line 2)

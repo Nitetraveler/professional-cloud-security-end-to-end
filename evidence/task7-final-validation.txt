@@ -1,0 +1,39 @@
+========== GENERATE INCIDENT REPORT ==========
+PASS: Incident report generated
+Author: Tariq Hussain
+Recorded denials: 5
+Credential version: 2
+Recovery timestamp: 2026-12-03T15:01:01Z
+
+========== VERIFY REPORT COMPLETENESS ==========
+130 ir/incident-report.md
+PASS: Incident report complete
+
+========== VERIFY SENSITIVE FILES EXCLUDED ==========
+ir/leaked_secret_id
+PASS: Sensitive file excluded
+ir/bao-audit.json
+PASS: Sensitive file excluded
+bao/role_id
+PASS: Sensitive file excluded
+private/task7-attacker-token
+PASS: Sensitive file excluded
+
+========== VERIFY FINAL RECOVERY EVIDENCE ==========
+true
+true
+PASS: Recovery evidence verified
+
+========== FINAL WORKLOAD STATUS ==========
+NAME                        READY   STATUS    RESTARTS   AGE
+frontend                    1/1     Running   0          15m
+intruder                    1/1     Running   0          15m
+shop-api-59c6c699b4-97vrs   1/1     Running   0          3m34s
+
+==============================================
+ TASK 7 COMPLETED - ALL CHECKS PASSED
+ INCIDENT DETECTED AND CONTAINED
+ APPLICATION CREDENTIAL ROTATED
+ APPLICATION RECOVERY VERIFIED
+ INCIDENT REPORT GENERATED
+==============================================

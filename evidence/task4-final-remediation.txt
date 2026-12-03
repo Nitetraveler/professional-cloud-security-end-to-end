@@ -1,0 +1,180 @@
+========== IDENTIFY VULNERABLE PACKAGE LOCATION ==========
+{
+  "target": "Python",
+  "package": "setuptools",
+  "version": "70.3.0",
+  "path": null,
+  "vulnerability": "CVE-2025-47273"
+}
+
+========== LOCATE SETUPTOOLS COPIES ==========
+/usr/local/lib/python3.12/site-packages/setuptools-84.2.1.dist-info
+/usr/local/lib/python3.12/site-packages/setuptools
+/usr/local/lib/python3.12/site-packages/setuptools/config/setuptools.schema.json
+/usr/local/lib/python3.12/site-packages/setuptools/_vendor/wheel/_setuptools_logging.py
+/usr/local/lib/python3.12/site-packages/setuptools/_vendor/wheel/__pycache__/_setuptools_logging.cpython-312.pyc
+/usr/local/lib/python3.12/ensurepip
+
+========== PRESERVE REMEDIATION EVIDENCE ==========
+
+========== REMOVE BUILD-TIME PACKAGES ==========
+FROM python:3.12-alpine3.23
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apk upgrade --no-cache \
+    && addgroup -g 10001 app \
+    && adduser -D -u 10001 -G app app
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" \
+    && pip install --no-cache-dir -r requirements.txt
+
+# Remove installation tooling not required at runtime.
+RUN python -m pip uninstall -y setuptools wheel \
+    && rm -rf /usr/local/lib/python3.12/ensurepip
+
+COPY app.py .
+
+USER 10001:10001
+
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=3s \
+    CMD wget -qO- http://127.0.0.1:8080/health || exit 1
+
+CMD ["gunicorn","--bind","0.0.0.0:8080","--workers","1","--worker-tmp-dir","/tmp","app:app"]
+
+========== REBUILD FINAL IMAGE ==========
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 780B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-alpine3.23
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 101B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 63B 0.0s done
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/python:3.12-alpine3.23@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62
+#5 resolve docker.io/library/python:3.12-alpine3.23@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62 0.0s done
+#5 DONE 0.0s
+
+#6 [3/7] WORKDIR /app
+#6 CACHED
+
+#7 [4/7] COPY requirements.txt .
+#7 CACHED
+
+#8 [2/7] RUN apk upgrade --no-cache     && addgroup -g 10001 app     && adduser -D -u 10001 -G app app
+#8 CACHED
+
+#9 [5/7] RUN pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1"     && pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [6/7] RUN python -m pip uninstall -y setuptools wheel     && rm -rf /usr/local/lib/python3.12/ensurepip
+#10 2.024 Found existing installation: setuptools 84.2.1
+#10 2.067 Uninstalling setuptools-84.2.1:
+#10 2.562   Successfully uninstalled setuptools-84.2.1
+#10 2.583 WARNING: Skipping wheel as it is not installed.
+#10 2.583 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 DONE 2.7s
+
+#11 [7/7] COPY app.py .
+#11 DONE 0.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.2s done
+#12 exporting manifest sha256:a03abd17369efbacc2b98978d576e656766a29901322c8902850950afd1da4eb
+#12 exporting manifest sha256:a03abd17369efbacc2b98978d576e656766a29901322c8902850950afd1da4eb 0.0s done
+#12 exporting config sha256:1cc8ad20d3896a94f41323fe341f5f01fe3cb90765840eed20587a13595d54af 0.0s done
+#12 exporting attestation manifest sha256:25fa6acbbe9e0c4fce30dc5121ecbc8a555fdf4c126d7c8d1368df97105f29c6 0.0s done
+#12 exporting manifest list sha256:671d9c0be87e9eb664f96a2ab66acf5fdde27284183ecc3a57473ac192489ea4 0.0s done
+#12 naming to docker.io/library/shop-api:1.0
+#12 naming to docker.io/library/shop-api:1.0 done
+#12 unpacking to docker.io/library/shop-api:1.0 0.1s done
+#12 DONE 0.4s
+
+========== VERIFY PACKAGE REMOVAL ==========
+PASS: Runtime dependencies available
+
+========== FINAL VULNERABILITY SCAN ==========
+2026-12-03T14:40:27Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-03T14:40:28Z	INFO	Detected OS	family="alpine" version="3.23.8"
+2026-12-03T14:40:28Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.23" repository="3.23" pkg_num=38
+2026-12-03T14:40:28Z	INFO	Number of language-specific files	num=1
+2026-12-03T14:40:28Z	INFO	[python-pkg] Detecting vulnerabilities...
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.69.3
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+
+========== REMAINING VULNERABILITIES ==========
+{
+  "total": 1,
+  "critical": 0,
+  "high": 1,
+  "fixable": 1
+}
+
+========== ORIGINAL SECURITY GATE ==========
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┬─────────┐
+│                                    Target                                    │    Type    │ Vulnerabilities │ Secrets │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ shop-api:1.0 (alpine 3.23.8)                                                 │   alpine   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ Python                                                                       │ python-pkg │        1        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/blinker-1.9.0.dist-info/METADATA      │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/click-8.5.1.dist-info/METADATA        │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/flask-3.1.0.dist-info/METADATA        │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/gunicorn-23.0.0.dist-info/METADATA    │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/itsdangerous-2.2.0.dist-info/METADATA │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/jinja2-3.1.6.dist-info/METADATA       │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/markupsafe-3.0.4.dist-info/METADATA   │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/packaging-26.4.dist-info/METADATA     │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/pip-26.3.dist-info/METADATA           │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/werkzeug-3.1.3.dist-info/METADATA     │ python-pkg │        0        │    -    │
+└──────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+Python (python-pkg)
+===================
+Total: 1 (HIGH: 1, CRITICAL: 0)
+
+┌────────────┬────────────────┬──────────┬────────┬───────────────────┬───────────────┬────────────────────────────────────────────────────────┐
+│  Library   │ Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                         Title                          │
+├────────────┼────────────────┼──────────┼────────┼───────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ setuptools │ CVE-2025-47273 │ HIGH     │ fixed  │ 70.3.0            │ 78.1.1        │ setuptools: Path Traversal Vulnerability in setuptools │
+│            │                │          │        │                   │               │ PackageIndex                                           │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-47273             │
+└────────────┴────────────────┴──────────┴────────┴───────────────────┴───────────────┴────────────────────────────────────────────────────────┘

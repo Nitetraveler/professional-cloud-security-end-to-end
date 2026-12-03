@@ -1,0 +1,8 @@
+Testing frontend before NetworkPolicy
+{"status":"ok"}
+true
+PASS: frontend can reach API before isolation
+Testing intruder before NetworkPolicy
+{"status":"ok"}
+true
+PASS: intruder can reach API before isolation

@@ -1,0 +1,21 @@
+========== RBAC AUTHORIZATION TESTS ==========
+patch    deployments          shop       yes
+PASS: Expected authorization decision
+get      pods/log             shop       yes
+PASS: Expected authorization decision
+create   deployments          shop       no
+PASS: Expected authorization decision
+get      secrets              shop       no
+PASS: Expected authorization decision
+create   pods/exec            shop       no
+PASS: Expected authorization decision
+get      deployments          default    no
+PASS: Expected authorization decision
+delete   namespaces           shop       no
+PASS: Expected authorization decision
+delete   deployments          shop       no
+PASS: Expected authorization decision
+
+==============================================
+ ALL EIGHT RBAC AUTHORIZATION TESTS PASSED
+==============================================

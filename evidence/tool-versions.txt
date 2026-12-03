@@ -1,0 +1,8 @@
+Version: 0.69.3
+Client Version: v1.30.4
+Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+k3d version v5.7.4
+k3s version v1.30.4-k3s1 (default)
+Docker version 29.9.0, build f415da8
+gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3)
+https://github.com/cli/cli/releases/tag/v2.45.0

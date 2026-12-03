@@ -1,0 +1,68 @@
+========== ENCRYPT USING KEY VERSION 1 ==========
+PASS: Ciphertext created using version 1
+
+========== ROTATE TRANSIT KEY ==========
+Key                       Value
+---                       -----
+allow_plaintext_backup    false
+auto_rotate_period        0s
+deletion_allowed          false
+derived                   false
+exportable                false
+imported_key              false
+keys                      map[1:1796308427 2:1796308474]
+latest_version            2
+min_available_version     0
+min_decryption_version    1
+min_encryption_version    0
+name                      shop-key
+soft_deleted              false
+supports_decryption       true
+supports_derivation       true
+supports_encryption       true
+supports_signing          false
+type                      aes256-gcm96
+PASS: New ciphertext uses version 2
+
+========== VERIFY BACKWARD DECRYPTION ==========
+PASS: Version 1 ciphertext remains readable
+
+========== REWRAP OLD CIPHERTEXT ==========
+PASS: Old ciphertext rewrapped to version 2
+
+========== RETIRE VERSION 1 DECRYPTION ==========
+Key                       Value
+---                       -----
+allow_plaintext_backup    false
+auto_rotate_period        0s
+deletion_allowed          false
+derived                   false
+exportable                false
+imported_key              false
+keys                      map[2:1796308474]
+latest_version            2
+min_available_version     0
+min_decryption_version    2
+min_encryption_version    0
+name                      shop-key
+soft_deleted              false
+supports_decryption       true
+supports_derivation       true
+supports_encryption       true
+supports_signing          false
+type                      aes256-gcm96
+Old ciphertext decryption HTTP: 400
+PASS: Version 1 ciphertext rejected
+
+========== VERIFY REWRAPPED DATA ==========
+PASS: Rewrapped ciphertext decrypts correctly
+
+========== FINAL KEY CONFIGURATION ==========
+{
+  "name": "shop-key",
+  "type": "aes256-gcm96",
+  "latest_version": 2,
+  "min_decryption_version": 2
+}
+
+PASS: All transit rotation tests passed

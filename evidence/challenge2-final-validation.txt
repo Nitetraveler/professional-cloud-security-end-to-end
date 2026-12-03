@@ -1,0 +1,99 @@
+========== VERIFY ALL FIVE NETWORK POLICIES ==========
+networkpolicy.networking.k8s.io/default-deny-ingress
+PASS: default-deny-ingress present
+networkpolicy.networking.k8s.io/allow-frontend-to-api
+PASS: allow-frontend-to-api present
+networkpolicy.networking.k8s.io/default-deny-egress
+PASS: default-deny-egress present
+networkpolicy.networking.k8s.io/allow-dns-egress
+PASS: allow-dns-egress present
+networkpolicy.networking.k8s.io/allow-frontend-api-egress
+PASS: allow-frontend-api-egress present
+
+========== VERIFY DEFAULT-DENY EGRESS ==========
+true
+PASS: Default-deny egress enforced
+
+========== VERIFY INTRUDER DNS ACCESS ==========
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+
+Name:	shop-api.shop.svc.cluster.local
+Address: 10.43.62.232
+
+PASS: DNS exception functional
+
+========== SCAN ALL KUBERNETES MANIFESTS ==========
+
+Report Summary
+
+┌────────────────────┬────────────┬───────────────────┐
+│       Target       │    Type    │ Misconfigurations │
+├────────────────────┼────────────┼───────────────────┤
+│ deployment.yaml    │ kubernetes │         0         │
+├────────────────────┼────────────┼───────────────────┤
+│ egress-policy.yaml │ kubernetes │         0         │
+├────────────────────┼────────────┼───────────────────┤
+│ namespace.yaml     │ kubernetes │         0         │
+├────────────────────┼────────────┼───────────────────┤
+│ networkpolicy.yaml │ kubernetes │         0         │
+├────────────────────┼────────────┼───────────────────┤
+│ service.yaml       │ kubernetes │         0         │
+└────────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+PASS: Kubernetes manifest security gate
+
+========== EXECUTE COMPLETE SECURITY GATE ==========
+==============================================
+ CLOUD-NATIVE AUTOMATED SECURITY GATE
+ Author: Tariq Hussain
+==============================================
+Image: shop-api:1.0
+IaC directory: /home/ubuntu/seclab/iac/fixed
+Kubernetes directory: /home/ubuntu/seclab/k8s/app
+Application directory: /home/ubuntu/seclab/app
+
+[PASS] IaC has no HIGH/CRITICAL misconfigurations
+[PASS] Kubernetes manifests have no HIGH/CRITICAL misconfigurations
+[PASS] Dockerfile has no HIGH/CRITICAL misconfigurations
+[PASS] Image has no fixable HIGH/CRITICAL vulnerabilities
+[PASS] Object storage blocks anonymous reads
+[PASS] Namespace enforces restricted PSS
+[PASS] NetworkPolicy default-deny-ingress present
+[PASS] Image has no secrets in ENV
+
+----------------------------------------------
+Passed: 8
+Failed: 0
+GATE RESULT: PASSED
+
+========== VERIFY FINAL WORKLOAD STATUS ==========
+NAME                        READY   STATUS    RESTARTS   AGE   IP          NODE                  NOMINATED NODE   READINESS GATES
+frontend                    1/1     Running   0          24m   10.42.0.6   k3d-seclab-server-0   <none>           <none>
+intruder                    1/1     Running   0          24m   10.42.0.7   k3d-seclab-server-0   <none>           <none>
+shop-api-59c6c699b4-97vrs   1/1     Running   0          12m   10.42.0.8   k3d-seclab-server-0   <none>           <none>
+NAME                        POD-SELECTOR    AGE
+allow-dns-egress            <none>          48s
+allow-frontend-api-egress   role=frontend   48s
+allow-frontend-to-api       app=shop-api    23m
+default-deny-egress         <none>          48s
+default-deny-ingress        <none>          23m
+
+========== VERIFY RESOURCE AVAILABILITY ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.8Gi       211Mi        14Mi       2.0Gi       1.9Gi
+Swap:          4.0Gi       418Mi       3.6Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   17G   12G  60% /
+
+==============================================
+ CHALLENGE 2 COMPLETED - ALL CHECKS PASSED
+ DEFAULT-DENY EGRESS VERIFIED
+ DNS AND AUTHORIZED API ACCESS PRESERVED
+ UNAUTHORIZED EXTERNAL TRAFFIC BLOCKED
+ ALL MAIN TASKS AND BOTH CHALLENGES COMPLETED
+==============================================

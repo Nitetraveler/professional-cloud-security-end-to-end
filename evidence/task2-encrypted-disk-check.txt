@@ -1,0 +1,1 @@
+PASS: Confidential plaintext absent on disk

@@ -1,0 +1,16 @@
+[
+  {
+    "accessor": "sha256:b4f2a60fa1c2f588",
+    "role": "shop-app",
+    "denials": 5,
+    "first_seen": "2026-12-03T14:57:28.341064853Z",
+    "last_seen": "2026-12-03T14:57:28.395681352Z",
+    "paths": [
+      "secret/data/finance/bank",
+      "secret/data/finance/payroll",
+      "sys/auth",
+      "sys/policies/acl/shop-app",
+      "transit/keys/shop-key"
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "datastore_files_examined": 3,
+  "plaintext_secret_occurrences": 0,
+  "encrypted_secret_markers": 4,
+  "plaintext_configmap_markers": 2
+}

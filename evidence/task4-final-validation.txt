@@ -1,0 +1,204 @@
+========== PRESERVE DIAGNOSTIC EVIDENCE ==========
+
+========== REMOVE PIP FROM RUNTIME ==========
+FROM python:3.12-alpine3.23
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apk upgrade --no-cache \
+    && addgroup -g 10001 app \
+    && adduser -D -u 10001 -G app app
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" \
+    && pip install --no-cache-dir -r requirements.txt
+
+# Remove installation tooling not required at runtime.
+RUN python -m pip uninstall -y setuptools wheel pip \
+    && rm -rf /usr/local/lib/python3.12/ensurepip
+
+COPY app.py .
+
+USER 10001:10001
+
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=3s \
+    CMD wget -qO- http://127.0.0.1:8080/health || exit 1
+
+CMD ["gunicorn","--bind","0.0.0.0:8080","--workers","1","--worker-tmp-dir","/tmp","app:app"]
+
+========== REBUILD RUNTIME IMAGE ==========
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 784B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-alpine3.23
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 101B 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 63B done
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/python:3.12-alpine3.23@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62
+#5 resolve docker.io/library/python:3.12-alpine3.23@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62 0.1s done
+#5 DONE 0.1s
+
+#6 [2/7] RUN apk upgrade --no-cache     && addgroup -g 10001 app     && adduser -D -u 10001 -G app app
+#6 CACHED
+
+#7 [3/7] WORKDIR /app
+#7 CACHED
+
+#8 [4/7] COPY requirements.txt .
+#8 CACHED
+
+#9 [5/7] RUN pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1"     && pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [6/7] RUN python -m pip uninstall -y setuptools wheel pip     && rm -rf /usr/local/lib/python3.12/ensurepip
+#10 3.110 Found existing installation: setuptools 84.2.1
+#10 3.152 Uninstalling setuptools-84.2.1:
+#10 3.318   Successfully uninstalled setuptools-84.2.1
+#10 3.341 WARNING: Skipping wheel as it is not installed.
+#10 3.346 Found existing installation: pip 26.3
+#10 3.418 Uninstalling pip-26.3:
+#10 4.133   Successfully uninstalled pip-26.3
+#10 4.165 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 DONE 4.3s
+
+#11 [7/7] COPY app.py .
+#11 DONE 0.1s
+
+#12 exporting to image
+#12 exporting layers 0.1s done
+#12 exporting manifest sha256:6e37b3c596a577d4b9b26385a8dc3476f2c54b2becd70ed48115b1c932422ecd 0.0s done
+#12 exporting config sha256:b51bb22c888e327c397a6b5852651b7c0d6ac348a5dbb252a1739b982f207780 0.0s done
+#12 exporting attestation manifest sha256:ca61b759201bb66201f234149830ee9b5c6da51d67f1e68457214d228bb22ce2 0.0s done
+#12 exporting manifest list sha256:fcf7221caea27f6e5ab44ce5bbd68a2ea32055df794d1893052066260a8aee87 0.0s done
+#12 naming to docker.io/library/shop-api:1.0
+#12 naming to docker.io/library/shop-api:1.0 done
+#12 unpacking to docker.io/library/shop-api:1.0 0.0s done
+#12 DONE 0.3s
+
+========== VERIFY PACKAGE MANAGER REMOVED ==========
+PASS: pip absent
+PASS: setuptools absent
+PASS: ensurepip absent
+PASS: Application dependencies available
+
+========== SCAN FINAL IMAGE ==========
+2026-12-03T14:43:08Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-03T14:43:09Z	INFO	Detected OS	family="alpine" version="3.23.8"
+2026-12-03T14:43:09Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.23" repository="3.23" pkg_num=38
+2026-12-03T14:43:10Z	INFO	Number of language-specific files	num=1
+2026-12-03T14:43:10Z	INFO	[python-pkg] Detecting vulnerabilities...
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.69.3
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+
+========== VULNERABILITY SUMMARY ==========
+{
+  "total": 0,
+  "critical": 0,
+  "high": 0,
+  "fixable": 0
+}
+
+========== ORIGINAL VULNERABILITY GATE ==========
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┬─────────┐
+│                                    Target                                    │    Type    │ Vulnerabilities │ Secrets │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ shop-api:1.0 (alpine 3.23.8)                                                 │   alpine   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/blinker-1.9.0.dist-info/METADATA      │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/click-8.5.1.dist-info/METADATA        │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/flask-3.1.0.dist-info/METADATA        │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/gunicorn-23.0.0.dist-info/METADATA    │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/itsdangerous-2.2.0.dist-info/METADATA │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/jinja2-3.1.6.dist-info/METADATA       │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/markupsafe-3.0.4.dist-info/METADATA   │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/packaging-26.4.dist-info/METADATA     │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/werkzeug-3.1.3.dist-info/METADATA     │ python-pkg │        0        │    -    │
+└──────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+PASS: Original vulnerability gate
+
+========== DOCKERFILE SECURITY GATE ==========
+
+Report Summary
+
+┌────────────┬────────────┬───────────────────┐
+│   Target   │    Type    │ Misconfigurations │
+├────────────┼────────────┼───────────────────┤
+│ Dockerfile │ dockerfile │         0         │
+└────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+PASS: Dockerfile security gate
+
+========== START FINAL RUNTIME TEST ==========
+106ea44458edf9d4805ac1037667982bd1e855ed7e9c109d72919d7c50162155
+true
+PASS: Application healthy without pip
+
+========== VERIFY APPLICATION RESPONSE ==========
+{"db_secret_loaded":false,"service":"shop-api","uid":10001,"version":"1.0"}
+PASS: Application behavior preserved
+
+========== VERIFY RUNTIME SECURITY ==========
+{
+  "image_id": "sha256:fcf7221caea27f6e5ab44ce5bbd68a2ea32055df794d1893052066260a8aee87",
+  "user": "10001:10001",
+  "readonly_root": true,
+  "capabilities_dropped": [
+    "ALL"
+  ],
+  "security_options": [
+    "no-new-privileges:true"
+  ],
+  "memory_limit": 134217728,
+  "pids_limit": 100
+}
+PASS: All runtime security controls
+
+========== VERIFY NO EMBEDDED CREDENTIALS ==========
+true
+PASS: No embedded credentials
+shop-api-test
+
+==============================================
+ TASK 4 COMPLETED - ALL CHECKS PASSED
+ ORIGINAL VULNERABILITY GATE PASSED
+ PACKAGE MANAGER REMOVED
+ APPLICATION FUNCTIONALITY VERIFIED
+==============================================

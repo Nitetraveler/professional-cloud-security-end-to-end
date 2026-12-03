@@ -1,0 +1,29 @@
+========== START REMEDIATED IMAGE ==========
+8d3dca4969b0dcc8c1218e3fa8c709c3993095a9de508d40ab6a9570e390bfef
+true
+PASS: Remediated application healthy
+
+========== VERIFY APPLICATION RESPONSE ==========
+{"db_secret_loaded":false,"service":"shop-api","uid":10001,"version":"1.0"}
+PASS: Application behavior preserved
+
+========== VERIFY FINAL IMAGE SECURITY ==========
+{
+  "image_id": "sha256:e76a1d217e8e2a0565bdf46a4067e13c957c369bc0c36b04549c7dd79d9d5546",
+  "user": "10001:10001",
+  "readonly_root": true,
+  "capabilities_dropped": [
+    "ALL"
+  ],
+  "security_options": [
+    "no-new-privileges:true"
+  ],
+  "memory_limit": 134217728,
+  "pids_limit": 100
+}
+PASS: Final runtime security verified
+shop-api-test
+
+==============================================
+ TASK 4 FINAL RUNTIME VALIDATION PASSED
+==============================================

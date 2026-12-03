@@ -1,0 +1,31 @@
+========== VERIFY AUDIT DEVICE ==========
+true
+PASS: Audit device enabled
+
+========== VERIFY AUDIT RECORD COUNT ==========
+Audit records: 68
+PASS: Audit records captured
+
+========== VERIFY TRANSIT KEY ==========
+true
+PASS: Transit key rotated and v1 retired
+
+========== VERIFY PRIVATE CREDENTIAL EXCLUSIONS ==========
+PASS: .env excluded from Git
+PASS: bao/role_id excluded from Git
+PASS: private/shop-secret-id excluded from Git
+PASS: private/shop-app-token excluded from Git
+
+========== RESOURCE STATUS ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.5Gi       203Mi        14Mi       2.3Gi       2.2Gi
+Swap:          4.0Gi       441Mi       3.6Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   16G   13G  55% /
+
+==============================================
+ TASK 3 COMPLETED - ALL CHECKS PASSED
+ APPROLE LEAST PRIVILEGE VERIFIED
+ TRANSIT KEY ROTATION VERIFIED
+ AUDIT LOGGING VERIFIED
+==============================================

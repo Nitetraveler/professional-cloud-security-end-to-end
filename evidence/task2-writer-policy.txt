@@ -1,0 +1,4 @@
+AccessKey: app-writer
+Status: enabled
+PolicyName: app-writer
+MemberOf: []

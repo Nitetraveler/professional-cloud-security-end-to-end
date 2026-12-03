@@ -1,0 +1,59 @@
+========== FINAL TASK 6 VALIDATION ==========
+true
+PASS: Datastore encryption evidence
+time="2026-12-03T14:47:31Z" level=warning msg="Cluster CA certificate is not trusted by the host CA bundle, but the token does not include a CA hash. Use the full token from the server's node-token file to enable Cluster CA validation."
+Encryption Status: Enabled
+PASS: Secrets encryption active
+NAME                   POD-SELECTOR   AGE
+default-deny-ingress   <none>         14s
+NAME                    POD-SELECTOR   AGE
+allow-frontend-to-api   app=shop-api   14s
+PASS: Required network policies present
+true
+PASS: Frontend connectivity
+wget: can't connect to remote host (10.43.62.232): Connection refused
+command terminated with exit code 1
+PASS: Intruder denied
+
+========== VERIFY MANIFEST SECURITY GATE ==========
+
+Report Summary
+
+┌────────────────────┬────────────┬───────────────────┐
+│       Target       │    Type    │ Misconfigurations │
+├────────────────────┼────────────┼───────────────────┤
+│ deployment.yaml    │ kubernetes │         0         │
+├────────────────────┼────────────┼───────────────────┤
+│ namespace.yaml     │ kubernetes │         0         │
+├────────────────────┼────────────┼───────────────────┤
+│ networkpolicy.yaml │ kubernetes │         0         │
+├────────────────────┼────────────┼───────────────────┤
+│ service.yaml       │ kubernetes │         0         │
+└────────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+PASS: Kubernetes security gate
+
+========== VERIFY PRIVATE DATASTORE REMOVED ==========
+PASS: No temporary datastore copy remains
+
+========== VERIFY WORKLOAD STATUS ==========
+NAME                        READY   STATUS    RESTARTS   AGE
+frontend                    1/1     Running   0          25s
+intruder                    1/1     Running   0          25s
+shop-api-55bc6f9bd9-68lpj   1/1     Running   0          2m8s
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.8Gi       185Mi        14Mi       2.1Gi       2.0Gi
+Swap:          4.0Gi       436Mi       3.6Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   17G   12G  60% /
+
+==============================================
+ TASK 6 COMPLETED - ALL CHECKS PASSED
+ SECRETS ENCRYPTION VERIFIED
+ PLAINTEXT SECRET ABSENT FROM DATASTORE
+ DEFAULT-DENY INGRESS ENFORCED
+ FRONTEND ALLOWED - INTRUDER BLOCKED
+==============================================

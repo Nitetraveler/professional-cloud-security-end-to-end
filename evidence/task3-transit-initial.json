@@ -1,0 +1,6 @@
+{
+  "name": "shop-key",
+  "type": "aes256-gcm96",
+  "latest_version": 1,
+  "min_decryption_version": 1
+}

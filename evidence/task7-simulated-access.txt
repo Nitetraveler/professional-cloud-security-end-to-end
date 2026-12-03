@@ -1,0 +1,9 @@
+secret/data/finance/bank            HTTP 403
+secret/data/shop/db                 HTTP 200
+sys/policies/acl/shop-app           HTTP 403
+transit/keys/shop-key               HTTP 403
+sys/auth                            HTTP 403
+secret/data/finance/payroll         HTTP 403
+
+PASS: Five unauthorized requests denied
+PASS: One scoped application secret read allowed

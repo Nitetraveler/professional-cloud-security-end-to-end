@@ -1,0 +1,58 @@
+========== ENCRYPT CONFIDENTIAL REPORT ==========
+`/home/ubuntu/seclab/private/envelope.J5kapj/report.enc` -> `local/finance-reports/q2-report.enc`
+┌───────┬─────────────┬──────────┬────────────┐
+│ Total │ Transferred │ Duration │ Speed      │
+│ 80 B  │ 80 B        │ 00m00s   │ 5.01 KiB/s │
+└───────┴─────────────┴──────────┴────────────┘
+`/home/ubuntu/seclab/private/envelope.J5kapj/wrapped.key` -> `local/finance-reports/q2-report.key`
+┌───────┬─────────────┬──────────┬────────────┐
+│ Total │ Transferred │ Duration │ Speed      │
+│ 90 B  │ 90 B        │ 00m00s   │ 5.82 KiB/s │
+└───────┴─────────────┴──────────┴────────────┘
+PASS: Envelope encryption completed
+
+========== VERIFY ENCRYPTED OBJECTS ==========
+Name      : q2-report.enc
+Date      : 2026-12-03 15:08:51 UTC 
+Size      : 80 B   
+ETag      : d06d1b3e56db0a6ce25bc1a1756589d2 
+Type      : file 
+Encryption: SSE-S3
+Metadata  :
+  Content-Type: application/octet-stream 
+
+Name      : q2-report.key
+Date      : 2026-12-03 15:08:51 UTC 
+Size      : 90 B   
+ETag      : 7a1424721c2083f7e1f0c29a86f744ae 
+Type      : file 
+Encryption: SSE-S3
+Metadata  :
+  Content-Type: application/x-iwork-keynote-sffkey 
+
+
+========== VERIFY NO PLAINTEXT IN CIPHERTEXT ==========
+PASS: Confidential marker absent from ciphertext
+PASS: Data key wrapped using Transit version 2
+
+========== VERIFY AUTHORIZED DECRYPTION ==========
+`local/finance-reports/q2-report.enc` -> `/home/ubuntu/seclab/private/envelope.5my2xd/report.enc`
+┌───────┬─────────────┬──────────┬────────────┐
+│ Total │ Transferred │ Duration │ Speed      │
+│ 80 B  │ 80 B        │ 00m00s   │ 8.43 KiB/s │
+└───────┴─────────────┴──────────┴────────────┘
+`local/finance-reports/q2-report.key` -> `/home/ubuntu/seclab/private/envelope.5my2xd/wrapped.key`
+┌───────┬─────────────┬──────────┬────────────┐
+│ Total │ Transferred │ Duration │ Speed      │
+│ 90 B  │ 90 B        │ 00m00s   │ 9.42 KiB/s │
+└───────┴─────────────┴──────────┴────────────┘
+PASS: Decrypted report exactly matches original
+
+========== RECORD CONTENT INTEGRITY ==========
+8c78a6c66d3e54e63495358bd7f820ea9dcf4e2eb94d4cfd062cdda3e39c119a  private/q2-report.csv
+8c78a6c66d3e54e63495358bd7f820ea9dcf4e2eb94d4cfd062cdda3e39c119a  private/q2-decrypted.csv
+PASS: Original and decrypted content identical
+
+==============================================
+ ENVELOPE ENCRYPTION ROUND-TRIP PASSED
+==============================================

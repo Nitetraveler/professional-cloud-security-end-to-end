@@ -1,0 +1,4 @@
+AccessKey: analyst
+Status: disabled
+PolicyName: finance-readonly
+MemberOf: []

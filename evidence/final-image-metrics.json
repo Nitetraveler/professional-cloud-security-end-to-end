@@ -1,0 +1,18 @@
+[
+  {
+    "tags": [
+      "shop-api:insecure"
+    ],
+    "size_bytes": 214184454,
+    "user": null,
+    "architecture": "amd64"
+  },
+  {
+    "tags": [
+      "shop-api:1.0"
+    ],
+    "size_bytes": 125904980,
+    "user": "10001:10001",
+    "architecture": "amd64"
+  }
+]

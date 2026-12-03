@@ -1,0 +1,102 @@
+========== RECORD ORIGINAL CIPHERTEXT HASH ==========
+
+========== ROTATE TRANSIT KEY ==========
+Key                       Value
+---                       -----
+allow_plaintext_backup    false
+auto_rotate_period        0s
+deletion_allowed          true
+derived                   false
+exportable                false
+imported_key              false
+keys                      map[2:1796308474]
+latest_version            2
+min_available_version     0
+min_decryption_version    2
+min_encryption_version    0
+name                      shop-key
+soft_deleted              false
+supports_decryption       true
+supports_derivation       true
+supports_encryption       true
+supports_signing          false
+type                      aes256-gcm96
+Key                       Value
+---                       -----
+allow_plaintext_backup    false
+auto_rotate_period        0s
+deletion_allowed          true
+derived                   false
+exportable                false
+imported_key              false
+keys                      map[2:1796308474 3:1796310539]
+latest_version            3
+min_available_version     0
+min_decryption_version    2
+min_encryption_version    0
+name                      shop-key
+soft_deleted              false
+supports_decryption       true
+supports_derivation       true
+supports_encryption       true
+supports_signing          false
+type                      aes256-gcm96
+{
+  "latest_version": 3,
+  "min_decryption_version": 2
+}
+true
+PASS: Transit key rotated to version 3
+
+========== REWRAP EXISTING DATA KEY ==========
+`/home/ubuntu/seclab/private/q2-rewrapped.key` -> `local/finance-reports/q2-report.key`
+┌───────┬─────────────┬──────────┬────────────┐
+│ Total │ Transferred │ Duration │ Speed      │
+│ 89 B  │ 89 B        │ 00m00s   │ 4.64 KiB/s │
+└───────┴─────────────┴──────────┴────────────┘
+PASS: Wrapped data key upgraded to version 3
+
+========== VERIFY CIPHERTEXT UNCHANGED ==========
+Ciphertext SHA256 before: 7410da53a0d5d0071826bf0f0446494559153c632f2c2efcaa4ca7bbbe251f79
+Ciphertext SHA256 after:  7410da53a0d5d0071826bf0f0446494559153c632f2c2efcaa4ca7bbbe251f79
+PASS: Report ciphertext unchanged
+
+========== VERIFY DECRYPTION AFTER ROTATION ==========
+`local/finance-reports/q2-report.enc` -> `/home/ubuntu/seclab/private/envelope.tx7zXQ/report.enc`
+┌───────┬─────────────┬──────────┬────────────┐
+│ Total │ Transferred │ Duration │ Speed      │
+│ 80 B  │ 80 B        │ 00m00s   │ 5.94 KiB/s │
+└───────┴─────────────┴──────────┴────────────┘
+`local/finance-reports/q2-report.key` -> `/home/ubuntu/seclab/private/envelope.tx7zXQ/wrapped.key`
+┌───────┬─────────────┬──────────┬────────────┐
+│ Total │ Transferred │ Duration │ Speed      │
+│ 89 B  │ 89 B        │ 00m00s   │ 5.51 KiB/s │
+└───────┴─────────────┴──────────┴────────────┘
+PASS: Report decrypts correctly after rewrap
+
+========== RESTORE KEY DELETION PROTECTION ==========
+Key                       Value
+---                       -----
+allow_plaintext_backup    false
+auto_rotate_period        0s
+deletion_allowed          false
+derived                   false
+exportable                false
+imported_key              false
+keys                      map[2:1796308474 3:1796310539]
+latest_version            3
+min_available_version     0
+min_decryption_version    2
+min_encryption_version    0
+name                      shop-key
+soft_deleted              false
+supports_decryption       true
+supports_derivation       true
+supports_encryption       true
+supports_signing          false
+type                      aes256-gcm96
+PASS: Key deletion protection restored
+
+==============================================
+ TRANSIT ROTATION AND REWRAP PASSED
+==============================================

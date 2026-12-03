@@ -1,0 +1,8 @@
+Application can read own secret : HTTP 200
+PASS: Application can read own secret
+Application cannot modify own secret : HTTP 403
+PASS: Application cannot modify own secret
+Application cannot read finance secret : HTTP 403
+PASS: Application cannot read finance secret
+
+PASS: All three AppRole access tests passed

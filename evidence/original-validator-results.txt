@@ -1,0 +1,30 @@
+[PASS] T1 insecure IaC is detected
+[PASS] T1 fixed IaC clean
+[PASS] T1 fixed K8s manifests clean
+[PASS] T2 SSE-S3 on finance-reports
+[PASS] T2 no plaintext on disk
+[PASS] T2 anonymous read blocked
+[FAIL] T2 app-logs not public
+[PASS] T2 analyst policy attached
+[PASS] T2 app-writer policy attached
+[PASS] T3 audit device enabled
+[PASS] T3 shop-app policy scoped
+[PASS] T3 transit rotated + v1 retired
+[PASS] T4 image runs as 10001
+[PASS] T4 image passes vuln gate
+[PASS] T5 namespace enforces restricted
+[PASS] T5 shop-api available
+[PASS] T5 deployer can patch deployments
+[PASS] T5 deployer cannot read secrets
+[PASS] T6 secrets encryption enabled
+[PASS] T6 frontend reaches api
+[PASS] T6 intruder blocked
+[PASS] T7 leaked secret_id unusable
+[PASS] T7 DB credential rotated
+[PASS] T7 k8s secret matches rotated value
+[PASS] T7 analyst disabled
+[PASS] T7 incident report complete
+[PASS] T8 gate passes good build
+[PASS] T8 gate fails bad image
+--------------------------------
+Passed: 27   Failed: 1

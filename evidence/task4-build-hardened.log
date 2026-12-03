@@ -1,0 +1,129 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 603B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-alpine3.23
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 101B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 704B done
+#4 DONE 0.1s
+
+#5 [1/6] FROM docker.io/library/python:3.12-alpine3.23@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62
+#5 resolve docker.io/library/python:3.12-alpine3.23@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62 0.1s done
+#5 DONE 0.2s
+
+#5 [1/6] FROM docker.io/library/python:3.12-alpine3.23@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62
+#5 sha256:d97abd649ec0d267fcafed379dffde5e0b9e934cd05f085a430677a6ea5a9187 249B / 249B 0.0s done
+#5 sha256:5db58008639ae75bade3b5b36915997f3c3e23c3695ee280eff6de3ddf2e2420 412.00kB / 412.00kB 0.1s done
+#5 sha256:e659d88ced5f128ebe18dd6f345e14b99d1033c55d8ab28343cad8b883811d69 10.49MB / 13.78MB 0.3s
+#5 sha256:74c614fb2c68574f50c582dcc9c18c46618bd6ff2019768190aacfb861ce51d2 3.85MB / 3.85MB 0.2s done
+#5 extracting sha256:74c614fb2c68574f50c582dcc9c18c46618bd6ff2019768190aacfb861ce51d2
+#5 sha256:e659d88ced5f128ebe18dd6f345e14b99d1033c55d8ab28343cad8b883811d69 13.78MB / 13.78MB 0.4s done
+#5 extracting sha256:74c614fb2c68574f50c582dcc9c18c46618bd6ff2019768190aacfb861ce51d2 0.4s done
+#5 extracting sha256:5db58008639ae75bade3b5b36915997f3c3e23c3695ee280eff6de3ddf2e2420
+#5 extracting sha256:5db58008639ae75bade3b5b36915997f3c3e23c3695ee280eff6de3ddf2e2420 0.2s done
+#5 DONE 1.2s
+
+#5 [1/6] FROM docker.io/library/python:3.12-alpine3.23@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62
+#5 extracting sha256:e659d88ced5f128ebe18dd6f345e14b99d1033c55d8ab28343cad8b883811d69
+#5 extracting sha256:e659d88ced5f128ebe18dd6f345e14b99d1033c55d8ab28343cad8b883811d69 1.0s done
+#5 DONE 2.1s
+
+#5 [1/6] FROM docker.io/library/python:3.12-alpine3.23@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62
+#5 extracting sha256:d97abd649ec0d267fcafed379dffde5e0b9e934cd05f085a430677a6ea5a9187 0.1s done
+#5 DONE 2.2s
+
+#6 [2/6] RUN apk upgrade --no-cache     && addgroup -g 10001 app     && adduser -D -u 10001 -G app app
+#6 1.044 Preupgrading:
+#6 1.046 (1/2) Upgrading libapk (3.0.9-r0 -> 3.0.11-r0)
+#6 1.053 (2/2) Upgrading apk-tools (3.0.9-r0 -> 3.0.11-r0)
+#6 1.057 Executing busybox-1.37.0-r30.trigger
+#6 1.122 Continuing with the main upgrade transaction:
+#6 1.646 (1/8) Upgrading libcrypto3 (3.5.9-r0 -> 3.5.10-r0)
+#6 1.688 (2/8) Upgrading libffi (3.5.2-r0 -> 3.8.2-r0)
+#6 1.692 (3/8) Upgrading libssl3 (3.5.9-r0 -> 3.5.10-r0)
+#6 1.703 (4/8) Upgrading krb5-libs (1.22.1-r0 -> 1.22.3-r0)
+#6 1.726 (5/8) Upgrading zlib (1.3.2-r1 -> 1.4-r0)
+#6 1.730 (6/8) Upgrading busybox (1.37.0-r30 -> 1.37.0-r31)
+#6 1.743   Executing busybox-1.37.0-r31.post-upgrade
+#6 1.782 (7/8) Upgrading ssl_client (1.37.0-r30 -> 1.37.0-r31)
+#6 1.785 (8/8) Upgrading busybox-binsh (1.37.0-r30 -> 1.37.0-r31)
+#6 1.787 Executing busybox-1.37.0-r31.trigger
+#6 1.793 Executing ca-certificates-20261020-r0.trigger
+#6 1.829 OK: 13.5 MiB in 38 packages
+#6 DONE 2.2s
+
+#7 [3/6] WORKDIR /app
+#7 DONE 0.1s
+
+#8 [4/6] COPY requirements.txt .
+#8 DONE 0.0s
+
+#9 [5/6] RUN pip install --no-cache-dir --upgrade pip     && pip install --no-cache-dir -r requirements.txt
+#9 3.206 Requirement already satisfied: pip in /usr/local/lib/python3.12/site-packages (25.0.1)
+#9 3.280 Collecting pip
+#9 3.307   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+#9 3.316 Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+#9 3.339    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 176.3 MB/s eta 0:00:00
+#9 3.382 Installing collected packages: pip
+#9 3.383   Attempting uninstall: pip
+#9 3.387     Found existing installation: pip 25.0.1
+#9 3.442     Uninstalling pip-25.0.1:
+#9 3.564       Successfully uninstalled pip-25.0.1
+#9 5.697 Successfully installed pip-26.3
+#9 5.698 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 7.710 Collecting flask==3.1.0 (from -r requirements.txt (line 1))
+#9 7.749   Downloading flask-3.1.0-py3-none-any.whl.metadata (2.7 kB)
+#9 7.776 Collecting werkzeug==3.1.3 (from -r requirements.txt (line 2))
+#9 7.781   Downloading werkzeug-3.1.3-py3-none-any.whl.metadata (3.7 kB)
+#9 7.800 Collecting gunicorn==23.0.0 (from -r requirements.txt (line 3))
+#9 7.805   Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+#9 7.829 Collecting Jinja2>=3.1.2 (from flask==3.1.0->-r requirements.txt (line 1))
+#9 7.833   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 7.847 Collecting itsdangerous>=2.2 (from flask==3.1.0->-r requirements.txt (line 1))
+#9 7.851   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#9 7.870 Collecting click>=8.1.3 (from flask==3.1.0->-r requirements.txt (line 1))
+#9 7.874   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 7.884 Collecting blinker>=1.9 (from flask==3.1.0->-r requirements.txt (line 1))
+#9 7.889   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#9 7.985 Collecting MarkupSafe>=2.1.1 (from werkzeug==3.1.3->-r requirements.txt (line 2))
+#9 7.990   Downloading markupsafe-3.0.4-cp312-cp312-musllinux_1_2_x86_64.whl.metadata (2.7 kB)
+#9 8.016 Collecting packaging (from gunicorn==23.0.0->-r requirements.txt (line 3))
+#9 8.021   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#9 8.036 Downloading flask-3.1.0-py3-none-any.whl (102 kB)
+#9 8.046 Downloading werkzeug-3.1.3-py3-none-any.whl (224 kB)
+#9 8.053 Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+#9 8.058 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#9 8.064 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 8.077 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#9 8.082 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 8.088 Downloading markupsafe-3.0.4-cp312-cp312-musllinux_1_2_x86_64.whl (23 kB)
+#9 8.093 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#9 8.240 Installing collected packages: packaging, MarkupSafe, itsdangerous, click, blinker, werkzeug, Jinja2, gunicorn, flask
+#9 9.741 
+#9 9.744 Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 blinker-1.9.0 click-8.5.1 flask-3.1.0 gunicorn-23.0.0 itsdangerous-2.2.0 packaging-26.4 werkzeug-3.1.3
+#9 9.744 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 DONE 10.0s
+
+#10 [6/6] COPY app.py .
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 1.9s done
+#11 exporting manifest sha256:7875f99e3f51a7b33f8e3795786628e5c59106c942eee5bdffcb5481d1dd16b5 0.0s done
+#11 exporting config sha256:c6e13cecea292dcf1f222dfd0bdcbae8c1be1639dbeddfe764067087468c2a0e 0.0s done
+#11 exporting attestation manifest sha256:2fd2ca1ed5789f971085e04b02588662ff3b458a8f1541ac91e3f972843ead79 0.0s done
+#11 exporting manifest list sha256:014c2fb35307e96d001d551644d2e12a917ef2f766fa0e34173163f368d0b63e 0.0s done
+#11 naming to docker.io/library/shop-api:1.0
+#11 naming to docker.io/library/shop-api:1.0 done
+#11 unpacking to docker.io/library/shop-api:1.0
+#11 unpacking to docker.io/library/shop-api:1.0 1.6s done
+#11 DONE 3.7s

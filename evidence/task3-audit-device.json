@@ -1,0 +1,12 @@
+{
+  "file/": {
+    "type": "file",
+    "description": "",
+    "options": {
+      "file_path": "/tmp/bao-audit.log",
+      "hmac_accessor": "false"
+    },
+    "local": false,
+    "path": "file/"
+  }
+}

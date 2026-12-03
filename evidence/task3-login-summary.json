@@ -1,0 +1,8 @@
+{
+  "policies": [
+    "default",
+    "shop-app"
+  ],
+  "lease_duration": 900,
+  "renewable": true
+}

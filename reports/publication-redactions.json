@@ -1,0 +1,47 @@
+[
+  {
+    "file": "evidence/portfolio-preparation.txt",
+    "redaction": "Email-like values",
+    "replacements": 1
+  },
+  {
+    "file": "evidence/task4-diagnostic-sbom.json",
+    "redaction": "Email-like values",
+    "replacements": 37
+  },
+  {
+    "file": "evidence/task4-image-after.json",
+    "redaction": "Email-like values",
+    "replacements": 78
+  },
+  {
+    "file": "evidence/task4-image-before.json",
+    "redaction": "Email-like values",
+    "replacements": 210
+  },
+  {
+    "file": "evidence/task4-image-pre-remediation.json",
+    "redaction": "Email-like values",
+    "replacements": 78
+  },
+  {
+    "file": "evidence/task4-image-remediation-attempt1.json",
+    "redaction": "Email-like values",
+    "replacements": 78
+  },
+  {
+    "file": "evidence/task4-image-remediation-attempt2.json",
+    "redaction": "Email-like values",
+    "replacements": 78
+  },
+  {
+    "file": "evidence/task4-rootfs-diagnostic.json",
+    "redaction": "Email-like values",
+    "replacements": 78
+  },
+  {
+    "file": "ir/findings.json",
+    "redaction": "Revoked token accessor",
+    "replacement": "SHA256 fingerprint"
+  }
+]

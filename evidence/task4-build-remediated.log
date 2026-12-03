@@ -1,0 +1,95 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 624B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-alpine3.23
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 101B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 63B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/python:3.12-alpine3.23@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62
+#5 resolve docker.io/library/python:3.12-alpine3.23@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62 0.0s done
+#5 DONE 0.0s
+
+#6 [2/6] RUN apk upgrade --no-cache     && addgroup -g 10001 app     && adduser -D -u 10001 -G app app
+#6 CACHED
+
+#7 [3/6] WORKDIR /app
+#7 CACHED
+
+#8 [4/6] COPY requirements.txt .
+#8 CACHED
+
+#9 [5/6] RUN pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1"     && pip install --no-cache-dir -r requirements.txt
+#9 3.026 Requirement already satisfied: pip in /usr/local/lib/python3.12/site-packages (25.0.1)
+#9 3.099 Collecting pip
+#9 3.123   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+#9 3.299 Collecting setuptools>=78.1.1
+#9 3.303   Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+#9 3.327 Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+#9 3.347    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 192.9 MB/s eta 0:00:00
+#9 3.352 Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+#9 3.363    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 239.3 MB/s eta 0:00:00
+#9 3.440 Installing collected packages: setuptools, pip
+#9 4.428   Attempting uninstall: pip
+#9 4.432     Found existing installation: pip 25.0.1
+#9 4.480     Uninstalling pip-25.0.1:
+#9 4.585       Successfully uninstalled pip-25.0.1
+#9 6.415 Successfully installed pip-26.3 setuptools-84.2.1
+#9 6.416 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 8.343 Collecting flask==3.1.0 (from -r requirements.txt (line 1))
+#9 8.380   Downloading flask-3.1.0-py3-none-any.whl.metadata (2.7 kB)
+#9 8.407 Collecting werkzeug==3.1.3 (from -r requirements.txt (line 2))
+#9 8.411   Downloading werkzeug-3.1.3-py3-none-any.whl.metadata (3.7 kB)
+#9 8.429 Collecting gunicorn==23.0.0 (from -r requirements.txt (line 3))
+#9 8.433   Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+#9 8.452 Collecting Jinja2>=3.1.2 (from flask==3.1.0->-r requirements.txt (line 1))
+#9 8.457   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 8.468 Collecting itsdangerous>=2.2 (from flask==3.1.0->-r requirements.txt (line 1))
+#9 8.472   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#9 8.490 Collecting click>=8.1.3 (from flask==3.1.0->-r requirements.txt (line 1))
+#9 8.495   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 8.504 Collecting blinker>=1.9 (from flask==3.1.0->-r requirements.txt (line 1))
+#9 8.510   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#9 8.593 Collecting MarkupSafe>=2.1.1 (from werkzeug==3.1.3->-r requirements.txt (line 2))
+#9 8.598   Downloading markupsafe-3.0.4-cp312-cp312-musllinux_1_2_x86_64.whl.metadata (2.7 kB)
+#9 8.616 Collecting packaging (from gunicorn==23.0.0->-r requirements.txt (line 3))
+#9 8.620   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#9 8.630 Downloading flask-3.1.0-py3-none-any.whl (102 kB)
+#9 8.638 Downloading werkzeug-3.1.3-py3-none-any.whl (224 kB)
+#9 8.646 Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+#9 8.650 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#9 8.654 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 8.658 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#9 8.662 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 8.666 Downloading markupsafe-3.0.4-cp312-cp312-musllinux_1_2_x86_64.whl (23 kB)
+#9 8.670 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#9 8.814 Installing collected packages: packaging, MarkupSafe, itsdangerous, click, blinker, werkzeug, Jinja2, gunicorn, flask
+#9 10.33 
+#9 10.34 Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 blinker-1.9.0 click-8.5.1 flask-3.1.0 gunicorn-23.0.0 itsdangerous-2.2.0 packaging-26.4 werkzeug-3.1.3
+#9 10.34 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 DONE 10.6s
+
+#10 [6/6] COPY app.py .
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 1.8s done
+#11 exporting manifest sha256:7f480f91241ef1630c2c0774da5d0d9f07f14485c81091966345fe1fe0bf0417 0.0s done
+#11 exporting config sha256:9d9df7deaf03a422eda015883d7e17ced897f8367710415d4eca22a57191181d 0.0s done
+#11 exporting attestation manifest sha256:7a3c16ec447ec318637dcce1323c9680bdebd242e925e5bd832b2e580aa5feaf 0.0s done
+#11 exporting manifest list sha256:e76a1d217e8e2a0565bdf46a4067e13c957c369bc0c36b04549c7dd79d9d5546 0.0s done
+#11 naming to docker.io/library/shop-api:1.0
+#11 naming to docker.io/library/shop-api:1.0 done
+#11 unpacking to docker.io/library/shop-api:1.0
+#11 unpacking to docker.io/library/shop-api:1.0 0.7s done
+#11 DONE 2.6s

@@ -1,0 +1,1 @@
+/home/ubuntu/seclab/minio-data/app-logs/app.log/xl.meta

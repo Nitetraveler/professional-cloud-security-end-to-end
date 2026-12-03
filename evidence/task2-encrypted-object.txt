@@ -1,0 +1,9 @@
+Name      : q1-report.csv
+Date      : 2026-12-03 14:31:22 UTC 
+Size      : 51 B   
+ETag      : c9c9bd6c3d81ac7a791416295f3ca51d 
+Type      : file 
+Encryption: SSE-S3
+Metadata  :
+  Content-Type: text/csv 
+

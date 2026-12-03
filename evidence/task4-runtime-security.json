@@ -1,0 +1,13 @@
+{
+  "image_id": "sha256:fcf7221caea27f6e5ab44ce5bbd68a2ea32055df794d1893052066260a8aee87",
+  "user": "10001:10001",
+  "readonly_root": true,
+  "capabilities_dropped": [
+    "ALL"
+  ],
+  "security_options": [
+    "no-new-privileges:true"
+  ],
+  "memory_limit": 134217728,
+  "pids_limit": 100
+}

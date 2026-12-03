@@ -1,0 +1,1 @@
+Auto encryption 'sse-s3' is enabled

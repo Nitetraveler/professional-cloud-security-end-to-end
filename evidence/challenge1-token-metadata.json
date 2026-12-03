@@ -1,0 +1,7 @@
+{
+  "policies": [
+    "envelope"
+  ],
+  "lease_duration": 1800,
+  "renewable": true
+}

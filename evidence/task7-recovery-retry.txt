@@ -1,0 +1,47 @@
+========== INSPECT APPLICATION STATUS ==========
+NAME                        READY   STATUS    RESTARTS   AGE    IP          NODE                  NOMINATED NODE   READINESS GATES
+frontend                    1/1     Running   0          13m    10.42.0.6   k3d-seclab-server-0   <none>           <none>
+intruder                    1/1     Running   0          13m    10.42.0.7   k3d-seclab-server-0   <none>           <none>
+shop-api-59c6c699b4-97vrs   1/1     Running   0          2m2s   10.42.0.8   k3d-seclab-server-0   <none>           <none>
+NAME       ENDPOINTS        AGE
+shop-api   10.42.0.8:8080   15m
+NAME                    POD-SELECTOR   AGE
+allow-frontend-to-api   app=shop-api   13m
+default-deny-ingress    <none>         13m
+[2026-12-03 14:58:58 +0000] [1] [INFO] Starting gunicorn 23.0.0
+[2026-12-03 14:58:58 +0000] [1] [INFO] Listening at: http://0.0.0.0:8080 (1)
+[2026-12-03 14:58:58 +0000] [1] [INFO] Using worker: sync
+[2026-12-03 14:58:58 +0000] [6] [INFO] Booting worker with pid: 6
+
+========== WAIT FOR APPLICATION READINESS ==========
+pod/shop-api-59c6c699b4-97vrs condition met
+
+========== VERIFY ROTATED SECRET ==========
+PASS: Rotated credentials remain synchronized
+
+========== RETRY APPLICATION CONNECTIVITY ==========
+PASS: Application recovered on attempt 1
+{"db_secret_loaded":true,"service":"shop-api","uid":10001,"version":"1.0"}
+
+========== VERIFY APPLICATION HEALTH ==========
+true
+PASS: Application healthy
+
+========== VERIFY NETWORK ISOLATION ==========
+wget: can't connect to remote host (10.43.62.232): Connection refused
+command terminated with exit code 1
+PASS: Intruder remains blocked
+
+========== VERIFY AUTHORIZED TRAFFIC AGAIN ==========
+true
+PASS: Authorized connectivity preserved
+
+========== RECORD ACTUAL RECOVERY TIME ==========
+2026-12-03T15:01:01Z
+
+==============================================
+ APPLICATION RECOVERY VERIFIED
+ ROTATED CREDENTIAL VERIFIED
+ NETWORK ISOLATION PRESERVED
+ RECOVERY TIMESTAMP GENERATED
+==============================================

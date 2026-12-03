@@ -1,0 +1,3 @@
+NAME                    POD-SELECTOR   AGE
+allow-frontend-to-api   app=shop-api   0s
+default-deny-ingress    <none>         0s

@@ -1,0 +1,65 @@
+========== VERIFY INITIAL PRIVATE ACCESS ==========
+PASS: Initial anonymous access blocked
+
+========== SIMULATE STORAGE SECURITY REGRESSION ==========
+Access permission for `local/finance-reports` is set to `download`
+PASS: Simulated public access confirmed
+
+========== VERIFY SECURITY GATE DETECTS REGRESSION ==========
+==============================================
+ CLOUD-NATIVE AUTOMATED SECURITY GATE
+ Author: Tariq Hussain
+==============================================
+Image: shop-api:1.0
+IaC directory: /home/ubuntu/seclab/iac/fixed
+Kubernetes directory: /home/ubuntu/seclab/k8s/app
+Application directory: /home/ubuntu/seclab/app
+
+[PASS] IaC has no HIGH/CRITICAL misconfigurations
+[PASS] Kubernetes manifests have no HIGH/CRITICAL misconfigurations
+[PASS] Dockerfile has no HIGH/CRITICAL misconfigurations
+[PASS] Image has no fixable HIGH/CRITICAL vulnerabilities
+[FAIL] Object storage blocks anonymous reads
+[PASS] Namespace enforces restricted PSS
+[PASS] NetworkPolicy default-deny-ingress present
+[PASS] Image has no secrets in ENV
+
+----------------------------------------------
+Passed: 7
+Failed: 1
+GATE RESULT: FAILED (1 check(s))
+PASS: Storage regression detected
+
+========== RESTORE PRIVATE ACCESS ==========
+Access permission for `local/finance-reports` is set to `private`
+PASS: Private access restored
+
+========== VERIFY RECOVERED SECURITY POSTURE ==========
+==============================================
+ CLOUD-NATIVE AUTOMATED SECURITY GATE
+ Author: Tariq Hussain
+==============================================
+Image: shop-api:1.0
+IaC directory: /home/ubuntu/seclab/iac/fixed
+Kubernetes directory: /home/ubuntu/seclab/k8s/app
+Application directory: /home/ubuntu/seclab/app
+
+[PASS] IaC has no HIGH/CRITICAL misconfigurations
+[PASS] Kubernetes manifests have no HIGH/CRITICAL misconfigurations
+[PASS] Dockerfile has no HIGH/CRITICAL misconfigurations
+[PASS] Image has no fixable HIGH/CRITICAL vulnerabilities
+[PASS] Object storage blocks anonymous reads
+[PASS] Namespace enforces restricted PSS
+[PASS] NetworkPolicy default-deny-ingress present
+[PASS] Image has no secrets in ENV
+
+----------------------------------------------
+Passed: 8
+Failed: 0
+GATE RESULT: PASSED
+PASS: All security controls restored
+
+==============================================
+ STORAGE REGRESSION TEST PASSED
+ PRIVATE ACCESS RESTORED
+==============================================

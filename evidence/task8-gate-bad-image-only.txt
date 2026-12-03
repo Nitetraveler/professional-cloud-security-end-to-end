@@ -1,0 +1,22 @@
+==============================================
+ CLOUD-NATIVE AUTOMATED SECURITY GATE
+ Author: Tariq Hussain
+==============================================
+Image: shop-api:insecure
+IaC directory: /home/ubuntu/seclab/iac/fixed
+Kubernetes directory: /home/ubuntu/seclab/k8s/app
+Application directory: /home/ubuntu/seclab/app
+
+[PASS] IaC has no HIGH/CRITICAL misconfigurations
+[PASS] Kubernetes manifests have no HIGH/CRITICAL misconfigurations
+[PASS] Dockerfile has no HIGH/CRITICAL misconfigurations
+[FAIL] Image has no fixable HIGH/CRITICAL vulnerabilities
+[PASS] Object storage blocks anonymous reads
+[PASS] Namespace enforces restricted PSS
+[PASS] NetworkPolicy default-deny-ingress present
+[FAIL] Image has no secrets in ENV
+
+----------------------------------------------
+Passed: 6
+Failed: 2
+GATE RESULT: FAILED (2 check(s))

@@ -1,0 +1,16 @@
+--- validate.sh	2026-12-03 15:12:09.816587629 +0000
++++ validate-compatible.sh	2026-12-03 15:13:53.242951712 +0000
+@@ -17,7 +17,12 @@
+ t "T2 SSE-S3 on finance-reports"           bash -c "mc encrypt info local/finance-reports | grep -qi sse-s3"
+ t "T2 no plaintext on disk"                bash -c "! sudo grep -rq CONFIDENTIAL-Q1-REVENUE $LAB/minio-data/finance-reports"
+ t "T2 anonymous read blocked"              bash -c '[ "$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:9000/finance-reports/q1-report.csv)" = 403 ]'
+-t "T2 app-logs not public"                 bash -c "mc anonymous get local/app-logs | grep -q none"
++t "T2 app-logs not public" bash -o pipefail -c '
++    mc --json anonymous get local/app-logs |
++        jq -e ".status==\"success\" and (.permission==\"private\" or .permission==\"none\")" >/dev/null &&
++    CODE=$(curl --noproxy "*" -sS --max-time 10 -o /dev/null -w "%{http_code}" http://127.0.0.1:9000/app-logs/app.log) &&
++    test "$CODE" = 403
++' 
+ t "T2 analyst policy attached"             bash -c "mc admin user info local analyst | grep -q finance-readonly"
+ t "T2 app-writer policy attached"          bash -c "mc admin user info local app-writer | grep -q app-writer"
+ 

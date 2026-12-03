@@ -1,0 +1,17 @@
+========== VERIFY COREDNS LABELS ==========
+NAME                       READY   STATUS    RESTARTS   AGE
+coredns-576bfc4dc7-d5tg2   1/1     Running   0          25m
+
+========== APPLY EGRESS POLICIES ==========
+networkpolicy.networking.k8s.io/default-deny-egress created
+networkpolicy.networking.k8s.io/allow-dns-egress created
+networkpolicy.networking.k8s.io/allow-frontend-api-egress created
+NAME                        POD-SELECTOR    AGE
+allow-dns-egress            <none>          0s
+allow-frontend-api-egress   role=frontend   0s
+allow-frontend-to-api       app=shop-api    23m
+default-deny-egress         <none>          0s
+default-deny-ingress        <none>          23m
+
+========== WAIT FOR POLICY PROPAGATION ==========
+PASS: Egress policies applied

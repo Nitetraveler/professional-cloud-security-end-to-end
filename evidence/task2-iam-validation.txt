@@ -1,0 +1,27 @@
+========== ANALYST ACCESS TESTS ==========
+PASS: Analyst can list finance reports
+PASS: Analyst can read finance report
+PASS: Analyst cannot write finance reports
+PASS: Analyst cannot list app logs
+
+========== APP WRITER ACCESS TESTS ==========
+PASS: App writer can upload logs
+PASS: App writer cannot list logs
+PASS: App writer cannot read logs
+PASS: App writer cannot delete logs
+
+========== ADMINISTRATOR VERIFICATION ==========
+PASS: Uploaded log preserved
+
+========== VERIFY ANONYMOUS ACCESS ==========
+PASS: finance-reports/q1-report.csv HTTP 403
+PASS: app-logs/app.log HTTP 403
+
+========== CLIENT POLICY OUTPUT ==========
+Access permission for `local/app-logs` is `private`
+{"operation":"get","status":"success","bucket":"local/app-logs","permission":"private"}
+
+==============================================
+ ALL EIGHT IAM ACCESS TESTS PASSED
+ ANONYMOUS ACCESS PROTECTION VERIFIED
+==============================================

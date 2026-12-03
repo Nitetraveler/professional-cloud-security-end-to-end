@@ -1,0 +1,24 @@
+========== AUTHORIZED FRONTEND TEST ==========
+{"status":"ok"}
+true
+PASS: Authorized frontend reaches API
+
+========== VERIFY INTRUDER IS HEALTHY ==========
+Intruder client operational
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+
+Name:	shop-api.shop.svc.cluster.local
+Address: 10.43.62.232
+
+PASS: Intruder operational and DNS working
+
+========== UNAUTHORIZED INTRUDER TEST ==========
+wget: can't connect to remote host (10.43.62.232): Connection refused
+command terminated with exit code 1
+PASS: Unauthorized intruder blocked
+
+========== REVERIFY AUTHORIZED CONNECTIVITY ==========
+true
+PASS: Authorized application traffic preserved

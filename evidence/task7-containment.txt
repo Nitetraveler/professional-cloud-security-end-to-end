@@ -1,0 +1,29 @@
+========== REVOKE COMPROMISED TOKEN ==========
+Success! Revoked token (if it existed)
+PASS: Compromised token revoked
+
+========== INVALIDATE OUTSTANDING SECRET IDS ==========
+Success! Data written to: auth/approle/role/shop-app/secret-id-accessor/destroy
+PASS: 1 outstanding secret IDs invalidated
+
+========== VERIFY REVOKED TOKEN REJECTED ==========
+PASS: Revoked token rejected with HTTP 403
+
+========== VERIFY LEAKED SECRET ID UNUSABLE ==========
+PASS: Leaked credential rejected with HTTP 400
+
+========== DISABLE ANALYST ACCOUNT ==========
+Disabled user `analyst` successfully.
+AccessKey: analyst
+Status: disabled
+PolicyName: finance-readonly
+MemberOf: []
+PASS: Analyst account disabled
+
+========== VERIFY DISABLED ACCOUNT DENIED ==========
+mc: <ERROR> Unable to list folder. Your account is disabled; please contact your administrator.
+PASS: Disabled analyst cannot access finance reports
+
+==============================================
+ INCIDENT CONTAINMENT COMPLETED
+==============================================

@@ -1,0 +1,13 @@
+Thu Dec  3 15:15:53 UTC 2026
+Linux 7.0.0-1014-aws x86_64 GNU/Linux
+2
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.8Gi       220Mi        14Mi       2.0Gi       1.9Gi
+Swap:          4.0Gi       418Mi       3.6Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   17G   12G  60% /
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          8         4         1.392GB   372.1MB (26%)
+Containers      4         4         794.6kB   0B (0%)
+Local Volumes   7         7         353.2MB   0B (0%)
+Build Cache     30        0         368.7MB   28.36MB

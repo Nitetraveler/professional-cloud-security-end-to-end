@@ -1,0 +1,22 @@
+========== FINANCE ANONYMOUS ACCESS ==========
+Finance anonymous HTTP: 403
+PASS: Finance reports protected
+
+========== TEMPORARY PUBLIC LOG TEST ==========
+Access permission for `local/app-logs` is set to `download`
+Temporary anonymous HTTP: 200
+PASS: Public access risk reproduced
+
+========== RESTORE PRIVATE ACCESS ==========
+Access permission for `local/app-logs` is set to `private`
+Restored anonymous HTTP: 403
+Access permission for `local/app-logs` is `private`
+Access permission for `local/finance-reports` is `private`
+PASS: Anonymous access blocked
+
+==============================================
+ TASK 2 COMPLETED - ALL CHECKS PASSED
+ ENCRYPTION AT REST VERIFIED
+ LEAST-PRIVILEGE IAM VERIFIED
+ ANONYMOUS ACCESS BLOCKED
+==============================================

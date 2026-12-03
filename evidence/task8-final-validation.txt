@@ -1,0 +1,54 @@
+========== VERIFY SECURITY GATE SCRIPT ==========
+PASS: Executable security gate
+
+========== VERIFY ALL TEST EVIDENCE ==========
+PASS: evidence/task8-gate-good.txt
+PASS: evidence/task8-gate-bad.txt
+PASS: evidence/task8-gate-bad-image-only.txt
+PASS: evidence/task8-gate-storage-regression.txt
+PASS: evidence/task8-gate-restored.txt
+PASS: All five gate scenarios verified
+
+========== VERIFY BOTH BUCKETS PRIVATE ==========
+PASS: finance-reports/q1-report.csv anonymous access denied
+PASS: app-logs/app.log anonymous access denied
+
+========== FINAL LIVE SECURITY GATE ==========
+==============================================
+ CLOUD-NATIVE AUTOMATED SECURITY GATE
+ Author: Tariq Hussain
+==============================================
+Image: shop-api:1.0
+IaC directory: /home/ubuntu/seclab/iac/fixed
+Kubernetes directory: /home/ubuntu/seclab/k8s/app
+Application directory: /home/ubuntu/seclab/app
+
+[PASS] IaC has no HIGH/CRITICAL misconfigurations
+[PASS] Kubernetes manifests have no HIGH/CRITICAL misconfigurations
+[PASS] Dockerfile has no HIGH/CRITICAL misconfigurations
+[PASS] Image has no fixable HIGH/CRITICAL vulnerabilities
+[PASS] Object storage blocks anonymous reads
+[PASS] Namespace enforces restricted PSS
+[PASS] NetworkPolicy default-deny-ingress present
+[PASS] Image has no secrets in ENV
+
+----------------------------------------------
+Passed: 8
+Failed: 0
+GATE RESULT: PASSED
+
+========== VERIFY WORKLOAD HEALTH ==========
+NAME                        READY   STATUS    RESTARTS   AGE
+frontend                    1/1     Running   0          20m
+intruder                    1/1     Running   0          20m
+shop-api-59c6c699b4-97vrs   1/1     Running   0          8m29s
+true
+PASS: Application remains healthy
+
+==============================================
+ TASK 8 COMPLETED - ALL CHECKS PASSED
+ ALL EIGHT MAIN TASKS COMPLETED
+ AUTOMATED SECURITY GATE VERIFIED
+ INSECURE DEPLOYMENTS REJECTED
+ SECURITY REGRESSION DETECTED AND RESTORED
+==============================================

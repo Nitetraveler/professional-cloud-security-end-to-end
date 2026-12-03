@@ -1,0 +1,37 @@
+========== ROTATE APPLICATION PASSWORD ==========
+=== Secret Path ===
+secret/data/shop/db
+
+======= Metadata =======
+Key                Value
+---                -----
+created_time       2026-12-03T14:58:52.744865662Z
+custom_metadata    <nil>
+deletion_time      n/a
+destroyed          false
+version            2
+PASS: New application credential generated
+
+========== UPDATE KUBERNETES SECRET ==========
+secret/shop-db configured
+PASS: Kubernetes Secret updated
+
+========== VERIFY ROTATION METADATA ==========
+{
+  "current_version": 2,
+  "updated_time": "2026-12-03T14:58:52.744865662Z"
+}
+true
+
+========== VERIFY SYNCHRONIZED CREDENTIALS ==========
+PASS: Rotated credentials synchronized
+
+========== RESTART APPLICATION ==========
+deployment.apps/shop-api restarted
+Waiting for deployment "shop-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "shop-api" rollout to finish: 1 old replicas are pending termination...
+deployment "shop-api" successfully rolled out
+
+========== VERIFY APPLICATION RECOVERY ==========
+wget: can't connect to remote host (10.43.62.232): Connection refused
+command terminated with exit code 1

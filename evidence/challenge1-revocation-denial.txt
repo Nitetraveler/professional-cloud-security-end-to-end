@@ -1,0 +1,11 @@
+`local/finance-reports/q2-report.enc` -> `/home/ubuntu/seclab/private/envelope.sDoqmV/report.enc`
+┌───────┬─────────────┬──────────┬────────────┐
+│ Total │ Transferred │ Duration │ Speed      │
+│ 80 B  │ 80 B        │ 00m00s   │ 6.25 KiB/s │
+└───────┴─────────────┴──────────┴────────────┘
+`local/finance-reports/q2-report.key` -> `/home/ubuntu/seclab/private/envelope.sDoqmV/wrapped.key`
+┌───────┬─────────────┬──────────┬────────────┐
+│ Total │ Transferred │ Duration │ Speed      │
+│ 89 B  │ 89 B        │ 00m00s   │ 7.66 KiB/s │
+└───────┴─────────────┴──────────┴────────────┘
+curl: (22) The requested URL returned error: 403
